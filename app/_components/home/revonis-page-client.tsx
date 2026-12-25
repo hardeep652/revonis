@@ -9,7 +9,6 @@ import { PageShell } from "./page-shell";
 import { Process } from "./process";
 import { Services } from "./services";
 import { TechStack } from "./tech-stack";
-import { Testimonials } from "./testimonials";
 import { WhyRevonis } from "./why-revonis";
 
 export default function RevonisPage() {
@@ -22,9 +21,9 @@ export default function RevonisPage() {
       <Process />
       <TechStack />
       <WhyRevonis />
-      <Testimonials />
       <FAQ />
       <FinalCTA />
     </PageShell>
   );
 }
+
