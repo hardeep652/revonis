@@ -33,7 +33,7 @@ export function Testimonials() {
                     alt={`${item.name} logo`}
                     width={120}
                     height={80}
-                    className="h-10 w-auto max-w-28 object-contain"
+                    className="h-10 w-auto object-contain"
                   />
                   <span>
                     <span className="block font-medium text-[#0F1D38]">{item.name}</span>

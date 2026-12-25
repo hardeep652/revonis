@@ -71,7 +71,7 @@ export function Hero() {
                 alt={`${project.name} logo`}
                 width={240}
                 height={80}
-                className="h-11 w-auto max-w-44 object-contain object-left"
+                className="h-12 w-auto object-contain object-left"
               />
               <h2 className="mt-5 text-xl font-medium tracking-tight text-[#0F1D38]">
                 {project.name}

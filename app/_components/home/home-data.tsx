@@ -40,6 +40,7 @@ import {
 } from "react-icons/si";
 import { FaAws, FaJava } from "react-icons/fa";
 import { AMBICA_LOGO } from "./ambica-logo";
+import { NIRMAAN_LOGO } from "./nirmaan-logo";
 
 export const CONTACT = {
   email: "hello@revonis.com",
@@ -128,7 +129,7 @@ export const PROJECTS: Project[] = [
     category: "Education · Digital Platform",
     overview:
       "A digital platform for an Ahmedabad engineering coaching institute — courses, results, study resources and admission enquiries in one place.",
-    logo: "/nirmaan-logo.webp",
+    logo: NIRMAAN_LOGO,
     url: "https://www.nirmaanacademy.in/",
   },
   {
@@ -269,7 +270,7 @@ export const TESTIMONIALS = [
       "Revonis transformed our vision into a modern, fast, and professional website. The entire process was smooth, communication was excellent, and every detail was handled with care. The final result exceeded our expectations and has significantly improved our online presence.",
     name: "Nirmaan Academy",
     role: "Educational Institute",
-    logo: "/nirmaan-logo.webp",
+    logo: NIRMAAN_LOGO,
     url: "https://www.nirmaanacademy.in/",
   },
   {

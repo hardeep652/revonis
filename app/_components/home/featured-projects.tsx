@@ -29,7 +29,7 @@ export function FeaturedProjects({ pageHeading = false }: { pageHeading?: boolea
                   alt={`${project.name} logo`}
                   width={280}
                   height={96}
-                  className="h-14 w-auto max-w-52 object-contain object-left"
+                  className="h-12 w-auto object-contain object-left"
                 />
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#A87F24]">
