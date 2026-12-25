@@ -54,3 +54,60 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Living background — slow, soft, barely-there */
+.ambient-dots {
+  background-image: radial-gradient(circle, rgba(15, 29, 56, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+  animation: ambient-dots-drift 60s linear infinite;
+}
+
+@keyframes ambient-dots-drift {
+  from { background-position: 0 0; }
+  to { background-position: 280px 140px; }
+}
+
+.ambient-wash {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.ambient-wash-gold {
+  width: 46rem;
+  height: 46rem;
+  top: -18rem;
+  right: -12rem;
+  background: radial-gradient(circle, rgba(212, 169, 78, 0.20), transparent 65%);
+  animation: ambient-drift-a 26s ease-in-out infinite alternate;
+}
+
+.ambient-wash-navy {
+  width: 42rem;
+  height: 42rem;
+  bottom: -20rem;
+  left: -14rem;
+  background: radial-gradient(circle, rgba(27, 51, 94, 0.13), transparent 65%);
+  animation: ambient-drift-b 32s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift-a {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-7rem, 5rem) scale(1.12); }
+}
+
+@keyframes ambient-drift-b {
+  from { transform: translate(0, 0) scale(1.08); }
+  to { transform: translate(6rem, -4rem) scale(0.96); }
+}
+
+.ambient-cursor {
+  background: radial-gradient(
+    34rem circle at var(--mx) var(--my),
+    rgba(212, 169, 78, 0.08),
+    transparent 65%
+  );
+}
