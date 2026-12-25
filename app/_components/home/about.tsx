@@ -53,8 +53,8 @@ export function About({ pageHeading = false }: { pageHeading?: boolean }) {
                 first, then build something that fits.
               </p>
               <p>
-                Our delivered work spans education and travel businesses — including
-                Nirmaan Academy and Ambica Travels — and we bring the same calm,
+                Our delivered work spans education and travel businesses, and we
+                bring the same calm,
                 practical approach to every engagement: clear pricing, regular updates,
                 and code you fully own.
               </p>

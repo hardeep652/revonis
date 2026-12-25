@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { PROJECTS } from "./home-data";
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -63,34 +61,18 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <motion.div {...fade(0.35)} className="mt-16 grid gap-10 border-t border-[#E4E1D8] pt-10 sm:grid-cols-2 lg:mt-20">
-          {PROJECTS.map((project) => (
-            <article key={project.name}>
-              <Image
-                src={project.logo}
-                alt={`${project.name} logo`}
-                width={240}
-                height={80}
-                className="h-12 w-auto object-contain object-left"
-              />
-              <h2 className="mt-5 text-xl font-medium tracking-tight text-[#0F1D38]">
-                {project.name}
-                <span className="ml-3 align-middle font-mono text-[11px] font-normal uppercase tracking-[0.18em] text-[#A87F24]">
-                  {project.category}
-                </span>
-              </h2>
-              <p className="mt-2 max-w-md leading-relaxed text-[#5C6575]">{project.overview}</p>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-                className="group mt-4 inline-flex items-center gap-1.5 border-b border-[#0F1D38] pb-0.5 text-sm font-medium text-[#0F1D38] transition hover:border-[#A87F24] hover:text-[#A87F24]"
-              >
-                Visit website
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </article>
-          ))}
+        <motion.div
+          {...fade(0.35)}
+          className="mt-16 flex flex-wrap gap-x-10 gap-y-3 border-t border-[#E4E1D8] pt-8 text-[15px] text-[#5C6575] lg:mt-20"
+        >
+          {["Custom websites", "Web applications", "Backend & APIs", "SaaS products", "E-commerce", "Automation"].map(
+            (item) => (
+              <span key={item} className="inline-flex items-center gap-2.5">
+                <span aria-hidden className="h-1 w-1 rounded-full bg-[#A87F24]" />
+                {item}
+              </span>
+            ),
+          )}
         </motion.div>
       </div>
     </section>

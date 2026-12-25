@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { TESTIMONIALS } from "./home-data";
 import { Reveal, SectionHeading } from "./section-heading";
@@ -28,13 +27,6 @@ export function Testimonials() {
                   <span className="serif-accent text-[#A87F24]">”</span>
                 </blockquote>
                 <figcaption className="mt-8 flex items-center gap-4">
-                  <Image
-                    src={item.logo}
-                    alt={`${item.name} logo`}
-                    width={120}
-                    height={80}
-                    className="h-10 w-auto object-contain"
-                  />
                   <span>
                     <span className="block font-medium text-[#0F1D38]">{item.name}</span>
                     <span className="block text-sm text-[#5C6575]">{item.role}</span>
