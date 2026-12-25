@@ -1,177 +1,96 @@
 "use client";
 
-import { useReducedMotion, motion } from "framer-motion";
-import {
-  ArrowRight,
-  Globe,
-  LayoutDashboard,
-  CalendarCheck,
-  Workflow,
-  ShoppingCart,
-  Plug,
-} from "lucide-react";
 import Link from "next/link";
-import { COLORS } from "./home-data";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { PROJECTS } from "./home-data";
 
-const WORK_TYPES = [
-  { label: "Custom websites", icon: Globe },
-  { label: "Internal dashboards", icon: LayoutDashboard },
-  { label: "Booking systems", icon: CalendarCheck },
-  { label: "Automations", icon: Workflow },
-  { label: "Online stores", icon: ShoppingCart },
-  { label: "API integrations", icon: Plug },
-];
-
-function TicketTape() {
-  const reduceMotion = useReducedMotion();
-  const items = [...WORK_TYPES, ...WORK_TYPES, ...WORK_TYPES]; // triple for smoother loop
-
-  return (
-    <div className="relative h-[420px] w-full max-w-[450px] overflow-hidden rounded-3xl border border-white/5">
-      {/* Background glow */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0F1B3D] via-[#0A1429] to-[#0F1B3D]" />
-
-      <style jsx>{`
-        @keyframes ticketScroll {
-          from { transform: translateY(0); }
-          to { transform: translateY(-33.333%); } /* 1/3 because we duplicated 3x */
-        }
-
-        .ticket-track {
-          animation: ticketScroll 18s linear infinite;
-        }
-
-        .ticket-track:hover {
-          animation-play-state: paused;
-        }
-      `}</style>
-
-      <div
-        className="ticket-track flex flex-col gap-4 px-6 py-6"
-        style={{
-          animation: reduceMotion ? "none" : undefined,
-        }}
-      >
-        {items.map(({ label, icon: Icon }, i) => (
-          <motion.div
-            key={i}
-            whileHover={{ scale: 1.02, y: -2 }}
-            transition={{ duration: 0.2 }}
-            className="group flex items-center gap-4 rounded-2xl border px-6 py-5 transition-all duration-300"
-            style={{
-              borderColor: "#22305C",
-              background: "rgba(19, 28, 61, 0.8)",
-              backdropFilter: "blur(12px)",
-            }}
-          >
-            <div
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:rotate-12"
-              style={{ background: "#1B2650" }}
-            >
-              <Icon className="h-5 w-5" style={{ color: COLORS.accentGold }} />
-            </div>
-
-            <div>
-              <p className="text-[15px] font-medium" style={{ color: "#E4E7F2" }}>
-                {label}
-              </p>
-              <p className="text-xs" style={{ color: "#94A3C0" }}>
-                Perfect for growing teams
-              </p>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Top & Bottom fade */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0F1B3D] to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0F1B3D] to-transparent" />
-    </div>
-  );
-}
-
-// Hero component remains same (only TicketTape changed)
 export function Hero() {
-  return (
-    <section className="relative flex min-h-screen items-center px-6 pb-16 pt-28">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
-        {/* Left content unchanged */}
-        <div>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-5 font-mono text-[12px] tracking-[0.15em]"
-            style={{ color: COLORS.textSecondary }}
-          >
-            REVONIS — SOFTWARE STUDIO
-          </motion.p>
+  const reduce = useReducedMotion();
+  const fade = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0, y: 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.65, delay, ease: "easeOut" as const },
+  });
 
+  return (
+    <section className="px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:pb-24">
+      <div className="mx-auto max-w-6xl">
+        <motion.div
+          {...fade(0)}
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E1D8] pb-5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#5C6575]"
+        >
+          <span>Software Development &amp; Digital Solutions</span>
+          <span className="inline-flex items-center gap-2 text-[#0F1D38]">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+            Open for new projects
+          </span>
+          <span className="hidden sm:inline">Ahmedabad, India</span>
+        </motion.div>
+
+        <div className="grid gap-10 pt-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16 lg:pt-16">
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
-            style={{ color: COLORS.textPrimary }}
+            {...fade(0.08)}
+            className="text-balance text-[2.9rem] font-medium leading-[1.04] tracking-[-0.03em] text-[#0F1D38] sm:text-6xl lg:text-[4.6rem]"
           >
-            Got something that's been
-            <br />
-            waiting <span style={{ color: COLORS.accentGold }}>too long?</span>
+            We build websites and software for businesses that are{" "}
+            <span className="serif-accent text-[#A87F24]">ready to grow.</span>
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-5 max-w-md text-base leading-relaxed sm:text-lg"
-            style={{ color: COLORS.textSecondary }}
-          >
-            From business websites and internal tools to workflow automation,
-            we build practical software that helps your team spend less time
-            on manual work and more time growing.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
-            <Link
-              href="/#contact"
-              className="group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.03]"
-              style={{ background: COLORS.accentGold, color: "#0A0E1F" }}
-            >
-              Tell us about it
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 rounded-full border px-7 py-3.5 text-sm font-semibold transition-colors hover:bg-black/5"
-              style={{ borderColor: COLORS.border, color: COLORS.textPrimary }}
-            >
-              How we work
-            </Link>
+          <motion.div {...fade(0.2)} className="flex flex-col justify-end">
+            <p className="text-pretty text-lg leading-relaxed text-[#5C6575]">
+              Revonis designs, develops and delivers scalable software solutions,
+              modern web applications and digital experiences — turning ideas into
+              powerful digital products.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 rounded-md bg-[#0E1E3A] px-6 py-3.5 text-[15px] font-medium text-white transition hover:bg-[#1B335E]"
+              >
+                Start a Project
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/work"
+                className="group inline-flex items-center gap-1.5 border-b border-[#0F1D38] pb-1 text-[15px] font-medium text-[#0F1D38] transition hover:border-[#A87F24] hover:text-[#A87F24]"
+              >
+                Explore Our Work
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </div>
           </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mt-6 font-mono text-[11px] tracking-wide"
-            style={{ color: COLORS.textSecondary }}
-          >
-            OPEN FOR NEW PROJECTS
-          </motion.p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="flex justify-center"
-        >
-          <TicketTape />
+        <motion.div {...fade(0.35)} className="mt-16 grid gap-10 border-t border-[#E4E1D8] pt-10 sm:grid-cols-2 lg:mt-20">
+          {PROJECTS.map((project) => (
+            <article key={project.name}>
+              <Image
+                src={project.logo}
+                alt={`${project.name} logo`}
+                width={240}
+                height={80}
+                className="h-11 w-auto max-w-44 object-contain object-left"
+              />
+              <h2 className="mt-5 text-xl font-medium tracking-tight text-[#0F1D38]">
+                {project.name}
+                <span className="ml-3 align-middle font-mono text-[11px] font-normal uppercase tracking-[0.18em] text-[#A87F24]">
+                  {project.category}
+                </span>
+              </h2>
+              <p className="mt-2 max-w-md leading-relaxed text-[#5C6575]">{project.overview}</p>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group mt-4 inline-flex items-center gap-1.5 border-b border-[#0F1D38] pb-0.5 text-sm font-medium text-[#0F1D38] transition hover:border-[#A87F24] hover:text-[#A87F24]"
+              >
+                Visit website
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </article>
+          ))}
         </motion.div>
       </div>
     </section>

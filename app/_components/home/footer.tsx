@@ -1,27 +1,26 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { COLORS } from "./home-data";
+"use client";
 
-// Custom SVG icons (kept out of lucide-react by request)
-function LinkedinIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { CONTACT } from "./home-data";
+
+function LinkedinIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} style={style} aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.59 0 4.25 2.36 4.25 5.44v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z" />
     </svg>
   );
 }
 
-function InstagramIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function InstagramIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.7"
       className={className}
-      style={style}
       aria-hidden="true"
     >
       <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
@@ -31,225 +30,147 @@ function InstagramIcon({ className, style }: { className?: string; style?: React
   );
 }
 
-const FOOTER_LINKS = {
-  Company: [
-    { label: "Home", href: "/" },
-    { label: "Work", href: "/work" },
-    { label: "About", href: "/about" },
-  ],
-  Services: [
-    { label: "Services", href: "/services" },
-    { label: "Process", href: "/#process" },
-    { label: "Contact", href: "/contact" },
-  ],
-};
-
-const SOCIALS = [
-  { label: "Instagram", href: "https://instagram.com/revonis.in", icon: InstagramIcon },
-  { label: "LinkedIn", href: "https://linkedin.com/company/revonis", icon: LinkedinIcon },
+const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] = [
+  {
+    heading: "Company",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "Our Work", href: "/work" },
+      { label: "About", href: "/about" },
+      { label: "Process", href: "/#process" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    heading: "Services",
+    links: [
+      { label: "Web Development", href: "/services" },
+      { label: "Custom Software", href: "/services" },
+      { label: "Backend & APIs", href: "/services" },
+      { label: "SaaS Development", href: "/services" },
+      { label: "E-commerce", href: "/services" },
+      { label: "Automation", href: "/services" },
+    ],
+  },
+  {
+    heading: "Technologies",
+    links: [
+      { label: "React & Next.js", href: "/#technologies" },
+      { label: "Java & Spring Boot", href: "/#technologies" },
+      { label: "Node.js & Python", href: "/#technologies" },
+      { label: "PostgreSQL & Redis", href: "/#technologies" },
+      { label: "AWS & Docker", href: "/#technologies" },
+    ],
+  },
 ];
-
-function useLocalTime() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const update = () =>
-      setTime(
-        new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        })
-      );
-    update();
-    const id = setInterval(update, 1000 * 15);
-    return () => clearInterval(id);
-  }, []);
-  return time;
-}
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const localTime = useLocalTime();
-
   return (
-    <footer
-      className="relative overflow-hidden border-t px-6 pt-20 pb-10"
-      style={{ borderColor: COLORS.border, background: COLORS.bgSecondary }}
-    >
-      {/* Signature element: oversized outlined wordmark bleeding off the edges,
-          a quiet echo of the brand rather than another CTA */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 left-1/2 w-full -translate-x-1/2 select-none text-center font-bold leading-none"
-        style={{
-          fontSize: "clamp(6rem, 18vw, 14rem)",
-          color: "transparent",
-          WebkitTextStroke: `1px ${COLORS.border}`,
-          letterSpacing: "-0.02em",
-        }}
-      >
-        Revonis
-      </div>
-
+    <footer className="relative overflow-hidden bg-[#0E1E3A] px-5 pb-10 pt-16 sm:px-8">
       <div className="relative mx-auto max-w-6xl">
-        {/* Status strip — callback to the Process section's uptime / response-time language,
-            standing in for a generic CTA banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="mb-16 flex flex-wrap items-center justify-between gap-4 rounded-2xl border px-6 py-4"
-          style={{ borderColor: COLORS.border, background: COLORS.bgPrimary }}
-        >
-          <div className="flex items-center gap-2.5">
-            <motion.span
-              className="h-2 w-2 rounded-full"
-              style={{ background: "#22c55e" }}
-              animate={{ opacity: [1, 0.3, 1] }}
-              transition={{ duration: 1.6, repeat: Infinity }}
-            />
-            <span className="text-sm font-medium" style={{ color: COLORS.textPrimary }}>
-              All systems operational
-            </span>
-          </div>
-
-          <div
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs"
-            style={{ color: COLORS.textSecondary }}
-          >
-            <span>
-              Avg. response time{" "}
-              <span className="font-mono font-semibold" style={{ color: COLORS.textPrimary }}>
-                2h
-              </span>
-            </span>
-            <span className="hidden sm:inline" style={{ color: COLORS.border }}>
-              /
-            </span>
-            <span>
-              Local time{" "}
-              <span className="font-mono font-semibold" style={{ color: COLORS.textPrimary }}>
-                {localTime || "--:--"}
-              </span>
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Brand + link columns */}
-        <div className="grid grid-cols-2 gap-10 pb-16 sm:grid-cols-4">
-          <div className="col-span-2">
+        <div className="grid gap-12 pb-14 lg:grid-cols-[1.3fr_2fr]">
+          <div>
             <Image
               src="/revonis-logo.png"
               alt="Revonis"
               width={1254}
               height={218}
               sizes="180px"
-              className="h-9 w-auto"
+              className="h-9 w-auto brightness-0 invert"
             />
-            <p
-              className="mt-4 max-w-xs text-sm leading-relaxed"
-              style={{ color: COLORS.textSecondary }}
-            >
-              We design, build, and maintain reliable software — from first
-              conversation to production support.
+            <p className="mt-5 max-w-sm leading-relaxed text-slate-400">
+              Revonis is a software development and digital solutions studio helping
+              businesses transform ideas into reliable digital products.
             </p>
-
+            <p className="mt-5 inline-flex items-center gap-2.5 text-[13px] font-medium text-emerald-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              Open for New Projects
+            </p>
             <div className="mt-6 flex items-center gap-3">
-              {SOCIALS.map(({ label, href, icon: Icon }) => (
+              {[
+                { label: "Instagram", href: CONTACT.instagram, Icon: InstagramIcon },
+                { label: "LinkedIn", href: CONTACT.linkedin, Icon: LinkedinIcon },
+              ].map(({ label, href, Icon }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border transition-colors duration-300 hover:border-transparent"
-                  style={{ borderColor: COLORS.border }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = COLORS.accentGold;
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "transparent";
-                  }}
+                  aria-label={`Revonis on ${label}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-md border border-white/20 text-slate-300 transition hover:border-[#D4A94E] hover:text-white"
                 >
-                  <Icon className="h-4 w-4" style={{ color: COLORS.textSecondary }} />
+                  <Icon className="h-4.5 w-4.5" />
                 </a>
               ))}
             </div>
           </div>
 
-          {Object.entries(FOOTER_LINKS).map(([heading, links]) => (
-            <div key={heading}>
-              <span
-                className="text-xs font-semibold uppercase tracking-widest"
-                style={{ color: COLORS.textSecondary }}
-              >
-                {heading}
-              </span>
-              <ul className="mt-4 space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+            {COLUMNS.map((column) => (
+              <nav key={column.heading} aria-label={column.heading}>
+                <h3 className="text-[12px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                  {column.heading}
+                </h3>
+                <ul className="mt-5 space-y-3">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="text-[15px] text-slate-300 transition hover:text-white"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+
+            <div>
+              <h3 className="text-[12px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                Contact
+              </h3>
+              <ul className="mt-5 space-y-4 text-[15px] text-slate-300">
+                <li>
+                  <a
+                    href={`mailto:${CONTACT.email}`}
+                    className="group inline-flex items-center gap-2 transition hover:text-white"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-[#D4A94E]" />
+                    {CONTACT.email}
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
+                  </a>
+                </li>
+                {CONTACT.phones.map((phone) => (
+                  <li key={phone}>
                     <a
-                      href={link.href}
-                      className="text-sm transition-colors duration-300"
-                      style={{ color: COLORS.textPrimary }}
+                      href={`tel:${phone.replace(/\s/g, "")}`}
+                      className="inline-flex items-center gap-2 transition hover:text-white"
                     >
-                      {link.label}
+                      <Phone className="h-4 w-4 shrink-0 text-[#D4A94E]" />
+                      {phone}
                     </a>
                   </li>
                 ))}
+                <li className="flex items-start gap-2 leading-relaxed text-slate-400">
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#D4A94E]" />
+                  <span>
+                    {CONTACT.addressLines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </span>
+                </li>
               </ul>
             </div>
-          ))}
-
-          <div>
-            <span
-              className="text-xs font-semibold uppercase tracking-widest"
-              style={{ color: COLORS.textSecondary }}
-            >
-              Contact
-            </span>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li>
-                <a
-                  href="mailto:hello@revonis.com"
-                  className="group inline-flex items-center gap-1"
-                  style={{ color: COLORS.textPrimary }}
-                >
-                  hello@revonis.com
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    style={{ color: COLORS.accentGold }}
-                  />
-                </a>
-              </li>
-              <li
-                className="leading-relaxed"
-                style={{ color: COLORS.textSecondary }}
-              >
-                <span
-                  className="block text-xs font-semibold uppercase tracking-widest"
-                  style={{ color: COLORS.textSecondary }}
-                >
-                  Our Office
-                </span>
-                Block R/FF/4, Abhishek Apartments,
-                <br />
-                Opp. Ganesh Vidhyalaya,
-                <br />
-                New Wadaj Road,
-                <br />
-                Ahmedabad – 380013, Gujarat, India
-              </li>
-            </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div
-          className="flex flex-col items-start justify-between gap-4 border-t pt-8 text-xs sm:flex-row sm:items-center"
-          style={{ borderColor: COLORS.border, color: COLORS.textSecondary }}
-        >
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/[0.07] pt-8 text-sm text-slate-500 sm:flex-row sm:items-center">
           <span>© {year} Revonis. All rights reserved.</span>
+          <span>Software Development &amp; Digital Solutions · Ahmedabad, India</span>
         </div>
       </div>
     </footer>

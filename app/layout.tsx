@@ -1,11 +1,18 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { SEO_ORIGIN } from "./seo";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
@@ -21,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Revonis",
   },
   description:
-    "Revonis designs, builds, and maintains websites, custom software, and automations for growing businesses.",
+    "Revonis is a software development and digital solutions studio building scalable websites, web applications, SaaS products, and automations for growing businesses.",
   alternates: {
     canonical: "/",
   },
@@ -31,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "Revonis",
     title: "Revonis — Software Development & Digital Solutions",
     description:
-      "Revonis designs, builds, and maintains websites, custom software, and automations for growing businesses.",
+      "Revonis is a software development and digital solutions studio building scalable websites, web applications, SaaS products, and automations for growing businesses.",
     locale: "en_IN",
     images: [
       {
@@ -46,12 +53,26 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Revonis — Software Development & Digital Solutions",
     description:
-      "Revonis designs, builds, and maintains websites, custom software, and automations for growing businesses.",
+      "Revonis is a software development and digital solutions studio building scalable websites, web applications, SaaS products, and automations for growing businesses.",
     images: ["/revonis-logo.png"],
   },
   icons: {
     icon: "/R_Logo.png",
   },
+  keywords: [
+    "software development company",
+    "web development",
+    "custom software development",
+    "SaaS development",
+    "full-stack development",
+    "Revonis",
+    "Ahmedabad",
+  ],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FAF9F6",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -62,9 +83,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col bg-[#FAF9F6]">
         {children}
         <script
           type="application/ld+json"

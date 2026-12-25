@@ -1,55 +1,42 @@
-import { motion } from "framer-motion";
-import { COLORS, WHY_REVONIS } from "./home-data";
-import { SectionHeading } from "./section-heading";
+"use client";
+
+import { WHY_REVONIS } from "./home-data";
+import { Reveal } from "./section-heading";
 
 export function WhyRevonis() {
   return (
-    <section id="why" className="relative px-6 py-28" style={{ background: "transparent" }}>
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="WHY WORK WITH US" title="We keep things straightforward." />
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY_REVONIS.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: i * 0.05 }}
-                whileHover={{ y: -6, scale: 1.02 }}
-                className="group cursor-default rounded-xl border p-6 transition-shadow duration-300"
-                style={{
-                  borderColor: COLORS.border,
-                  background: COLORS.bgPrimary,
-                  boxShadow: "0 1px 2px rgba(30,58,138,0.04)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = "0 12px 24px rgba(30,58,138,0.12)";
-                  e.currentTarget.style.borderColor = COLORS.accentGold;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = "0 1px 2px rgba(30,58,138,0.04)";
-                  e.currentTarget.style.borderColor = COLORS.border;
-                }}
-              >
-                <motion.div
-                  className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg"
-                  style={{ background: "rgba(184,145,46,0.1)" }}
-                  whileHover={{ rotate: 8, scale: 1.1 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <Icon className="h-5 w-5" style={{ color: COLORS.accentGold }} />
-                </motion.div>
-                <h3 className="mb-1.5 text-sm font-semibold" style={{ color: COLORS.textPrimary }}>
-                  {item.title}
-                </h3>
-                <p className="text-xs leading-relaxed" style={{ color: COLORS.textSecondary }}>
-                  {item.desc}
+    <section id="why-revonis" className="bg-[#0E1E3A] px-5 py-20 text-white sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mb-12 border-t border-white pt-6 sm:mb-16">
+          <div className="grid gap-6 md:grid-cols-[220px_1fr] md:gap-10">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#D4A94E]">
+              Why Revonis
+            </p>
+            <div className="max-w-3xl">
+              <h2 className="text-balance text-3xl font-medium leading-[1.12] tracking-[-0.02em] sm:text-4xl lg:text-[2.9rem]">
+                A technology partner,{" "}
+                <span className="serif-accent text-[#D4A94E]">not just a vendor</span>
+              </h2>
+              <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-slate-300">
+                Clear communication, honest pricing, and code you fully own — from the
+                first conversation to long after launch.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+          {WHY_REVONIS.map((item, i) => (
+            <Reveal key={item.title} delay={(i % 3) * 0.06}>
+              <article className="border-t border-white/20 py-7">
+                <p className="font-mono text-sm text-[#D4A94E]">
+                  {String(i + 1).padStart(2, "0")}
                 </p>
-              </motion.div>
-            );
-          })}
+                <h3 className="mt-4 text-lg font-medium tracking-tight">{item.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-300">{item.desc}</p>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

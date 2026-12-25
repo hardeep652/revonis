@@ -1,199 +1,92 @@
-import { motion, easeOut } from "framer-motion";
-import {
-  Compass,
-  Target,
-  Sparkles,
-  ShieldCheck,
-  GitBranch,
-  MessageSquare,
-  Cpu,
-  Gauge,
-  Code2,
-  Workflow,
-  LifeBuoy,
-  Layers,
-  Rocket,
-  Quote,
-} from "lucide-react";
-import { COLORS } from "./home-data";
-import { SectionHeading } from "./section-heading";
+"use client";
 
-const MISSION =
-  "We help small and growing teams turn the software that slows them down into systems that move them forward — built clearly, owned fully, and supported for the long run.";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Reveal, SectionHeading } from "./section-heading";
 
-const VISION =
-  "A world where every ambitious team, regardless of size, has access to software that fits how they actually work — reliable, modern, and quietly powerful.";
-
-const STORY = [
-  "Revonis is a software studio for businesses that have outgrown spreadsheets and off-the-shelf tools but don't need a full in-house engineering team. We build the websites, internal tools, automations, and AI features that keep your operation moving.",
-  "Most of our work starts with a simple problem: a manual step that eats an hour every week, a site that's been 'almost done' for a year, or a system that can't keep up as you grow. We sit down, understand how you actually operate, and build something that fits — without the enterprise price tag or the enterprise wait.",
-  "We've shipped work across education, local services, and product businesses, and we bring the same calm, practical approach to every engagement. You get clear pricing, regular updates, and code you fully own.",
-];
-
-const CORE_VALUES = [
+const VALUES = [
   {
-    icon: Sparkles,
-    title: "Practical Innovation",
-    desc: "We use modern tech where it helps and skip it where it doesn't. No solutions looking for a problem.",
+    title: "Practical innovation",
+    desc: "We use modern technology where it helps and skip it where it does not. No solutions looking for a problem.",
   },
   {
-    icon: ShieldCheck,
-    title: "Security First",
-    desc: "Proper controls and protection are built in from day one, not bolted on before launch.",
+    title: "Security and ownership",
+    desc: "Proper controls from day one — and the code belongs to your business completely, with no lock-in.",
   },
   {
-    icon: GitBranch,
-    title: "You Own Everything",
-    desc: "The code and the system belong to your business completely — no lock-in, no surprises.",
+    title: "Clear communication",
+    desc: "Regular updates and honest timelines. You always know what is done and what comes next.",
   },
   {
-    icon: MessageSquare,
-    title: "Clear Communication",
-    desc: "Regular updates and honest timelines. You always know what's done and what comes next.",
-  },
-  {
-    icon: Gauge,
-    title: "Built to Last",
-    desc: "We create systems that keep working well as your business grows and changes.",
-  },
-  {
-    icon: LifeBuoy,
-    title: "Long-Term Support",
-    desc: "We're still here months after launch to fix issues quickly and answer questions.",
+    title: "Built to last",
+    desc: "Systems that keep working well as your business grows, with support long after launch.",
   },
 ];
 
-function fadeUp(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-80px" },
-    transition: { duration: 0.7, ease: easeOut, delay },
-  };
-}
-
-function ValueCard({ icon: Icon, title, desc, index }: { icon: any; title: string; desc: string; index: number }) {
+export function About({ pageHeading = false }: { pageHeading?: boolean }) {
   return (
-    <motion.div
-      {...fadeUp((index % 3) * 0.06)}
-      whileHover={{ y: -6, scale: 1.02 }}
-      className="group rounded-2xl border p-7 transition-shadow duration-300"
-      style={{
-        borderColor: COLORS.border,
-        background: COLORS.card,
-        boxShadow: "0 1px 2px rgba(30,58,138,0.04)",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.boxShadow = "0 16px 32px rgba(30,58,138,0.12)";
-        e.currentTarget.style.borderColor = COLORS.accentGold;
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.boxShadow = "0 1px 2px rgba(30,58,138,0.04)";
-        e.currentTarget.style.borderColor = COLORS.border;
-      }}
-    >
-      <motion.div
-        className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl"
-        style={{ background: "rgba(184,145,46,0.1)" }}
-        whileHover={{ rotate: 8, scale: 1.08 }}
-        transition={{ type: "spring", stiffness: 300 }}
-      >
-        <Icon className="h-6 w-6" style={{ color: COLORS.accentGold }} />
-      </motion.div>
-      <h3 className="mb-2 text-base font-semibold" style={{ color: COLORS.textPrimary }}>
-        {title}
-      </h3>
-      <p className="text-sm leading-relaxed" style={{ color: COLORS.textSecondary }}>
-        {desc}
-      </p>
-    </motion.div>
-  );
-}
-
-export function About() {
-  return (
-    <section id="why" className="relative px-6 py-28" style={{ background: "transparent" }}>
+    <section id="about" className="px-5 py-20 sm:px-8 lg:py-28">
       <div className="mx-auto max-w-6xl">
-        {/* Hero heading */}
         <SectionHeading
-          eyebrow="ABOUT REVONIS"
-          title="Software that fits how you actually work."
-          description="Revonis is a software studio for growing teams — we build the websites, tools, and automations that turn daily friction into quiet momentum."
-          headingLevel="h1"
+          eyebrow="About Revonis"
+          headingLevel={pageHeading ? "h1" : "h2"}
+          title={
+            <>
+              A small studio, <span className="serif-accent text-[#A87F24]">serious about the work</span>
+            </>
+          }
         />
 
-        {/* Company story */}
-        <div className="mx-auto mb-24 max-w-3xl">
-          {STORY.map((para, i) => (
-            <motion.p
-              key={i}
-              {...fadeUp(i * 0.08)}
-              className="mb-5 text-base leading-relaxed last:mb-0 sm:text-lg"
-              style={{ color: COLORS.textSecondary }}
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <div className="space-y-5 text-[17px] leading-relaxed text-[#5C6575]">
+              <p>
+                Revonis is a software development and digital solutions studio for
+                businesses that have outgrown spreadsheets and off-the-shelf tools, but
+                do not need a full in-house engineering team. We build the websites,
+                platforms, automations, and internal tools that keep your operation moving.
+              </p>
+              <p>
+                Most of our work starts with a simple problem: a manual step that eats an
+                hour every week, a website that undersells the quality of your work, or a
+                system that cannot keep up as you grow. We understand how you operate
+                first, then build something that fits.
+              </p>
+              <p>
+                Our delivered work spans education and travel businesses — including
+                Nirmaan Academy and Ambica Travels — and we bring the same calm,
+                practical approach to every engagement: clear pricing, regular updates,
+                and code you fully own.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="group mt-9 inline-flex items-center gap-2 rounded-md bg-[#0E1E3A] px-6 py-3.5 text-[15px] font-medium text-white transition hover:bg-[#1B335E]"
             >
-              {para}
-            </motion.p>
-          ))}
+              Start a Conversation
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
+
+          <div>
+            {VALUES.map((value, i) => (
+              <Reveal key={value.title} delay={i * 0.05}>
+                <article className="grid gap-2 border-t border-[#E4E1D8] py-6 last:border-b sm:grid-cols-[1fr_1.4fr] sm:gap-8">
+                  <h3 className="font-medium tracking-tight text-[#0F1D38]">{value.title}</h3>
+                  <p className="text-[15px] leading-relaxed text-[#5C6575]">{value.desc}</p>
+                </article>
+              </Reveal>
+            ))}
+            <Reveal delay={0.2}>
+              <blockquote className="mt-10 border-l-2 border-[#A87F24] pl-6">
+                <p className="serif-accent text-2xl leading-snug text-[#0F1D38]">
+                  Every ambitious team, regardless of size, deserves software that fits
+                  how they actually work.
+                </p>
+              </blockquote>
+            </Reveal>
+          </div>
         </div>
-
-        {/* Mission + Vision */}
-        <div className="mb-24 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <motion.div
-            {...fadeUp(0)}
-            className="relative overflow-hidden rounded-3xl border p-8"
-            style={{ borderColor: COLORS.border, background: COLORS.card }}
-          >
-            <Target className="mb-4 h-7 w-7" style={{ color: COLORS.accentGold }} />
-            <p className="mb-3 text-[13px] font-semibold tracking-[0.2em]" style={{ color: COLORS.accentBlue }}>
-              OUR MISSION
-            </p>
-            <p className="text-lg font-medium leading-relaxed" style={{ color: COLORS.textPrimary }}>
-              {MISSION}
-            </p>
-          </motion.div>
-
-          <motion.div
-            {...fadeUp(0.08)}
-            className="relative overflow-hidden rounded-3xl border p-8"
-            style={{ borderColor: COLORS.border, background: COLORS.card }}
-          >
-            <Compass className="mb-4 h-7 w-7" style={{ color: COLORS.accentGold }} />
-            <p className="mb-3 text-[13px] font-semibold tracking-[0.2em]" style={{ color: COLORS.accentBlue }}>
-              OUR VISION
-            </p>
-            <p className="text-lg font-medium leading-relaxed" style={{ color: COLORS.textPrimary }}>
-              {VISION}
-            </p>
-          </motion.div>
-        </div>
-
-        {/* Core values */}
-        <SectionHeading eyebrow="WHAT WE STAND FOR" title="Core values" />
-        <div className="mb-24 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CORE_VALUES.map((v, i) => (
-            <ValueCard key={v.title} {...v} index={i} />
-          ))}
-        </div>
-
-        {/* Closing statement */}
-        <motion.div
-          {...fadeUp(0)}
-          className="relative overflow-hidden rounded-3xl border px-8 py-16 text-center"
-          style={{ borderColor: COLORS.border, background: COLORS.card }}
-        >
-          <Quote className="mx-auto mb-6 h-9 w-9" style={{ color: COLORS.accentGold }} />
-          <p className="mx-auto max-w-2xl text-xl font-medium leading-relaxed sm:text-2xl" style={{ color: COLORS.textPrimary }}>
-            If you have a system that's been "almost done" for too long — or one that should exist but doesn't yet — that's exactly the kind of work we love. Let's build your next digital product, properly.
-          </p>
-          <a
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.03]"
-            style={{ background: COLORS.accentGold, color: "#0A0E1F" }}
-          >
-            Start a project
-            <Rocket className="h-4 w-4" />
-          </a>
-        </motion.div>
       </div>
     </section>
   );

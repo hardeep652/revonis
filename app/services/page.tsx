@@ -1,30 +1,22 @@
 "use client";
-import { useState } from "react";
-import { useScroll, useMotionValueEvent } from "framer-motion";
-import { AmbientBackground } from "../_components/home/ambient-background";
-import { Navbar } from "../_components/home/navbar";
-import { Footer } from "../_components/home/footer";
-import { ScrollCtx } from "../_components/home/scroll-context";
-import { Services, LiveDemo } from "../_components/home/services";
+
+import { FAQ } from "../_components/home/faq";
+import { FinalCTA } from "../_components/home/final-cta";
+import { PageShell } from "../_components/home/page-shell";
+import { Process } from "../_components/home/process";
+import { Services } from "../_components/home/services";
+import { TechStack } from "../_components/home/tech-stack";
+
 export default function ServicesPage() {
-  const [scrolled, setScrolled] = useState(false);
-  const { scrollY } = useScroll();
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 40);
-  });
-
   return (
-    <ScrollCtx.Provider value={{ scrolled }}>
-      <div className="relative min-h-screen font-sans" style={{ color: "#1E3A8A" }}>
-        <AmbientBackground />
-        <Navbar />
-        <main className="pt-28">
-          <Services />
-          <LiveDemo />
-        </main>
-        <Footer />
+    <PageShell>
+      <div className="pt-16">
+        <Services />
       </div>
-    </ScrollCtx.Provider>
+      <Process />
+      <TechStack />
+      <FAQ />
+      <FinalCTA />
+    </PageShell>
   );
 }

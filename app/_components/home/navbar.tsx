@@ -1,133 +1,122 @@
 "use client";
 
-import { useContext, useState } from "react";
-import { motion, easeOut, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_LINKS } from "./home-data";
-import { ScrollCtx } from "./scroll-context";
-
-function Hamburger({ open }: { open: boolean }) {
-  return (
-    <div className="flex h-5 w-5 flex-col items-center justify-center gap-[5px]">
-      <span
-        className="h-[2px] w-5 rounded-full bg-white transition-transform duration-300"
-        style={{ transform: open ? "translateY(7px) rotate(45deg)" : "none" }}
-      />
-      <span
-        className="h-[2px] w-5 rounded-full bg-white transition-opacity duration-300"
-        style={{ opacity: open ? 0 : 1 }}
-      />
-      <span
-        className="h-[2px] w-5 rounded-full bg-white transition-transform duration-300"
-        style={{ transform: open ? "translateY(-7px) rotate(-45deg)" : "none" }}
-      />
-    </div>
-  );
-}
 
 export function Navbar() {
-  const { scrolled } = useContext(ScrollCtx);
-  const [hovered, setHovered] = useState<string | null>(null);
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : !href.includes("#") && pathname === href;
+
   return (
-    <motion.header
-      className="fixed left-1/2 top-4 z-50 w-[94%] max-w-6xl -translate-x-1/2"
-      initial={{ y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.1, ease: easeOut }}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        scrolled || menuOpen
+          ? "border-b border-[#E4E1D8] bg-[#FAF9F6]/92 backdrop-blur-md"
+          : "border-b border-transparent bg-[#FAF9F6]"
+      }`}
     >
-      <motion.div
-        className="flex items-center justify-between rounded-full border px-6 backdrop-blur-xl"
-        style={{
-          borderColor: "rgba(255, 255, 255, 0.3)",
-          background: "rgba(30, 58, 138, 0.65)",
-          boxShadow: "0 10px 40px -10px rgba(30,58,138,0.3)",
-        }}
-        animate={{ paddingTop: scrolled ? 12 : 16, paddingBottom: scrolled ? 12 : 16 }}
-        transition={{ duration: 0.35, ease: easeOut }}
-      >
-        <motion.span
-          className="flex items-center gap-2.5"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.25, ease: easeOut }}
-        >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <Link href="/" aria-label="Revonis — home" className="shrink-0">
           <Image
-            src="/Revonis_Logo (Edited).png"
+            src="/revonis-logo.png"
             alt="Revonis"
             width={1254}
             height={218}
-            sizes="120px"
-            className="h-6 w-auto rounded-lg object-contain"
-            style={{ filter: "drop-shadow(0 1px 6px rgba(0,0,0,0.25))" }}
+            sizes="140px"
+            priority
+            className="h-7 w-auto sm:h-8"
           />
-        </motion.span>
+        </Link>
 
-        <nav
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex"
-          onMouseLeave={() => setHovered(null)}
-        >
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
-              onMouseEnter={() => setHovered(link.href)}
-              className="relative px-4 py-1.5 text-[13px] font-medium transition-colors"
-              style={{ color: hovered === link.href ? "#FFFFFF" : "rgba(255,255,255,0.85)" }}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={`text-[14px] transition-colors ${
+                isActive(link.href)
+                  ? "font-semibold text-[#0F1D38] underline decoration-[#A87F24] decoration-2 underline-offset-8"
+                  : "text-[#5C6575] hover:text-[#0F1D38]"
+              }`}
             >
-              {hovered === link.href && (
-                <motion.span
-                  layoutId="nav-hover-pill"
-                  className="absolute inset-0 rounded-full"
-                  style={{ background: "rgba(255,255,255,0.14)" }}
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-              <span className="relative z-10">{link.label}</span>
-            </a>
+              {link.label}
+            </Link>
           ))}
         </nav>
 
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((v) => !v)}
-          className="flex h-9 w-9 items-center justify-center rounded-full md:hidden"
-          style={{ background: "rgba(255,255,255,0.08)" }}
-        >
-          <Hamburger open={menuOpen} />
-        </button>
-      </motion.div>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/contact"
+            className="group hidden items-center gap-1.5 rounded-md bg-[#0E1E3A] px-5 py-2.5 text-[14px] font-medium text-white transition hover:bg-[#1B335E] sm:inline-flex"
+          >
+            Let&apos;s Talk
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E4E1D8] text-[#0F1D38] lg:hidden"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.25, ease: easeOut }}
-            className="mt-3 overflow-hidden rounded-3xl border px-4 py-3 md:hidden"
-            style={{
-              borderColor: "rgba(255, 255, 255, 0.18)",
-              background: "rgba(30, 58, 138, 0.85)",
-              backdropFilter: "blur(16px)",
-            }}
+          <motion.nav
+            aria-label="Mobile"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="overflow-hidden border-t border-[#E4E1D8] lg:hidden"
           >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+            <div className="px-5 py-3 sm:px-8">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`flex min-h-11 items-center justify-between border-b border-[#EDEAE2] py-3 text-[16px] last:border-0 ${
+                    isActive(link.href) ? "font-semibold text-[#0F1D38]" : "text-[#3E4757]"
+                  }`}
+                >
+                  {link.label}
+                  <ArrowUpRight className="h-4 w-4 text-[#9AA1AF]" />
+                </Link>
+              ))}
+              <Link
+                href="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="block rounded-2xl px-4 py-3 text-sm font-medium text-white/90 transition-colors"
-                style={{ minHeight: 44 }}
+                className="my-4 flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#0E1E3A] px-4 py-3 text-[15px] font-medium text-white"
               >
-                {link.label}
-              </a>
-            ))}
-          </motion.div>
+                Let&apos;s Talk <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }
